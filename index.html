@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FinanceOS Ecuador — Plataforma Financiera Profesional</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -946,6 +946,30 @@ html[data-theme="claro"] #gea-native-root{
 #gea-native-root .doc-firma-line{border-top:1px solid #333;padding-top:6px;font-size:12px;}
 #gea-native-root .doc-monto-box{border:2px solid #333;padding:11px;text-align:center;font-size:14px;font-weight:700;margin:18px 0;}
 #gea-native-root .doc-footer{border-top:1px solid #ccc;padding-top:9px;font-size:10px;color:#777;margin-top:26px;}
+
+</style>
+<style id="bx-movil">
+/* === BecasApp · capa de optimización para celular y tablet === */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+img,video{max-width:100%}
+img{height:auto}
+pre{max-width:100%;overflow-x:auto}
+button,a,label,summary,[role=button],[onclick]{touch-action:manipulation}
+.bx-tw{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 .5rem}
+.bx-tw>table{margin:0}
+@media (max-width:640px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}
+}
+
+@media (max-width:768px){
+  .menu-toggle{min-width:44px;min-height:44px;font-size:22px}
+  .topbar{gap:8px}
+  .topbar-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar-right{min-width:0;overflow:hidden}
+  .btn-bib-calc{min-height:36px}
+}
+@media (max-width:520px){ .current-datetime{display:none} }
 
 </style>
 </head>
@@ -32537,5 +32561,24 @@ function descargarExcelInformeResumenes(){
 </script>
 
 <button class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" title="Cambiar tema claro/oscuro">🌙</button>
+<script id="bx-movil-js">
+/* === BecasApp · tablas anchas deslizables en pantallas pequeñas === */
+(function(){
+  function envolver(){
+    document.querySelectorAll('table').forEach(function(t){
+      if(t.closest('.bx-tw')||!t.parentElement) return;
+      var p=t.parentElement, cs=getComputedStyle(p);
+      if(/(auto|scroll)/.test(cs.overflowX)) return;
+      if(t.scrollWidth>p.clientWidth+2){var w=document.createElement('div');w.className='bx-tw';p.insertBefore(w,t);w.appendChild(t);}
+    });
+  }
+  var pend=0; function luego(){ if(pend) return; pend=setTimeout(function(){pend=0;envolver();},250); }
+  if(document.readyState!=='loading') luego(); else document.addEventListener('DOMContentLoaded',luego);
+  addEventListener('load',luego); addEventListener('resize',luego);
+  try{ new MutationObserver(luego).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+})();
+
+
+</script>
 </body>
 </html>
